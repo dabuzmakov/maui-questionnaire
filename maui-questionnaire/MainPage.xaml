@@ -56,6 +56,7 @@
                            Placeholder="Введите имя"
                            Keyboard="Text"
                            MaxLength="40"
+                           Text="{Binding Name, Mode=TwoWay}"
                            TextColor="#FFFFFF"
                            PlaceholderColor="#777995"
                            BackgroundColor="#23243C"
@@ -70,6 +71,7 @@
                            Placeholder="Введите возраст"
                            Keyboard="Numeric"
                            MaxLength="3"
+                           Text="{Binding AgeText, Mode=TwoWay}"
                            TextColor="#FFFFFF"
                            PlaceholderColor="#777995"
                            BackgroundColor="#23243C"
@@ -80,7 +82,10 @@
                            FontSize="14"
                            FontAttributes="Bold"
                            TextColor="#D8D9EA" />
-                    <VerticalStackLayout x:Name="_PlatformStack_" Spacing="2" Margin="0,-4,0,2">
+                    <VerticalStackLayout x:Name="_PlatformStack_"
+                                         RadioButtonGroup.SelectedValue="{Binding SelectedPlatform, Mode=TwoWay}"
+                                         Spacing="2"
+                                         Margin="0,-4,0,2">
                         <RadioButton x:Name="_PcRadioButton_"
                                      Content="Компьютер (PC)"
                                      GroupName="Platform"
@@ -106,22 +111,12 @@
                            TextColor="#D8D9EA" />
                     <Picker x:Name="_GenrePicker_"
                             Title="Выберите жанр"
+                            ItemsSource="{Binding Genres, Mode=OneWay}"
+                            SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"
                             TextColor="#FFFFFF"
                             TitleColor="#777995"
                             BackgroundColor="#23243C"
-                            Margin="0,-4,0,2">
-                        <Picker.Items>
-                            <x:String>Приключения</x:String>
-                            <x:String>Шутеры</x:String>
-                            <x:String>Стратегии</x:String>
-                            <x:String>RPG</x:String>
-                            <x:String>Гонки</x:String>
-                            <x:String>MOBA</x:String>
-                            <x:String>Симуляторы</x:String>
-                            <x:String>Головоломки</x:String>
-                            <x:String>Спортивные игры</x:String>
-                        </Picker.Items>
-                    </Picker>
+                            Margin="0,-4,0,2" />
                 </VerticalStackLayout>
             </Border>
 
@@ -144,7 +139,7 @@
                         <CheckBox x:Name="_StoryCheckBox_"
                                   Grid.Row="0"
                                   Grid.Column="0"
-                                  IsChecked="False"
+                                  IsChecked="{Binding LikesStoryGames, Mode=TwoWay}"
                                   Color="#7C5CFC" />
                         <Label x:Name="_StoryLabel_"
                                Grid.Row="0"
@@ -160,7 +155,7 @@
                         <CheckBox x:Name="_FriendsCheckBox_"
                                   Grid.Row="0"
                                   Grid.Column="0"
-                                  IsChecked="False"
+                                  IsChecked="{Binding LikesPlayingWithFriends, Mode=TwoWay}"
                                   Color="#7C5CFC" />
                         <Label x:Name="_FriendsLabel_"
                                Grid.Row="0"
@@ -184,7 +179,7 @@
                         <Switch x:Name="_RecommendationsSwitch_"
                                 Grid.Row="0"
                                 Grid.Column="1"
-                                IsToggled="False"
+                                IsToggled="{Binding ReceiveRecommendations, Mode=TwoWay}"
                                 OnColor="#7C5CFC" />
                     </Grid>
 
@@ -197,7 +192,8 @@
                             Placeholder="Например: Portal 2, Minecraft, Hades"
                             AutoSize="TextChanges"
                             MaxLength="300"
-                            IsEnabled="{Binding Source={x:Reference _RecommendationsSwitch_}, Path=IsToggled, Mode=OneWay}"
+                            Text="{Binding FavoriteGames, Mode=TwoWay}"
+                            IsEnabled="{Binding ReceiveRecommendations, Mode=OneWay}"
                             TextColor="#FFFFFF"
                             PlaceholderColor="#777995"
                             BackgroundColor="#23243C"
@@ -223,7 +219,7 @@
                     <Slider x:Name="_HoursSlider_"
                             Minimum="1"
                             Maximum="40"
-                            Value="8"
+                            Value="{Binding HoursPerWeek, Mode=TwoWay}"
                             MinimumTrackColor="#7C5CFC"
                             MaximumTrackColor="#3B3D5C"
                             ThumbColor="#A995FF"
@@ -236,9 +232,9 @@
                            TextColor="#D8D9EA" />
                     <DatePicker x:Name="_LastSessionDatePicker_"
                                 Format="dd.MM.yyyy"
-                                Date="10/19/2026"
-                                MinimumDate="01/01/2000"
-                                MaximumDate="10/19/2026"
+                                Date="{Binding LastSessionDate, Mode=TwoWay}"
+                                MinimumDate="{Binding MinimumSessionDate, Mode=OneWay}"
+                                MaximumDate="{Binding MaximumSessionDate, Mode=OneWay}"
                                 TextColor="#FFFFFF"
                                 BackgroundColor="#23243C"
                                 Margin="0,-4,0,2" />
@@ -254,7 +250,7 @@
                         Grid.Row="0"
                         Grid.Column="0"
                         Text="Показать результат"
-                        Clicked="OnShowResultClicked"
+                        Command="{Binding ShowResultCommand, Mode=OneWay}"
                         BackgroundColor="#7C5CFC"
                         TextColor="#FFFFFF"
                         FontAttributes="Bold" />
@@ -262,7 +258,7 @@
                         Grid.Row="0"
                         Grid.Column="1"
                         Text="Очистить"
-                        Clicked="OnClearClicked"
+                        Command="{Binding ClearCommand, Mode=OneWay}"
                         BackgroundColor="#2A2B45"
                         TextColor="#FFFFFF"
                         BorderColor="#484A68"
@@ -270,7 +266,7 @@
             </Grid>
 
             <Border x:Name="_ResultBorder_"
-                    IsVisible="False"
+                    IsVisible="{Binding IsResultVisible, Mode=OneWay}"
                     BackgroundColor="#201D3B"
                     Stroke="#7C5CFC"
                     StrokeThickness="1"
@@ -286,7 +282,7 @@
                            FontAttributes="Bold"
                            TextColor="#FFFFFF" />
                     <Label x:Name="_ResultLabel_"
-                           Text="Результат появится здесь"
+                           Text="{Binding ResultText, Mode=OneWay}"
                            FontSize="14"
                            FontAttributes="None"
                            TextColor="#D8D9EA"
